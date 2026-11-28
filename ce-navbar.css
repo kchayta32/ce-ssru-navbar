@@ -1,4 +1,8 @@
-/* CE SSRU Navbar UI Motion & Theme Stylesheet */
+@charset "UTF-8";
+/* CE SSRU Navbar UI Motion & Theme Stylesheet (v1.2.1)
+ * Dropdown Motion: "The panel builds from tiles in a wave, then breaks apart."
+ * Pure CSS (Froala CMS safe, no <script> required), Bootstrap 3 compatible.
+ */
 
 @keyframes ceNavReveal {
   from {
@@ -11,10 +15,10 @@
   }
 }
 
-@keyframes ceDropIn {
+@keyframes ceTileMobileIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
+    transform: translateY(-6px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -87,39 +91,405 @@
   transform: translateY(-2px);
 }
 
-.ce-navbar .dropdown.open > .dropdown-menu {
-  z-index: 1050 !important;
-  max-width: calc(100vw - 32px);
-  animation: ceDropIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both !important;
-  transform-origin: top center;
-  border-radius: 10px;
-  border: 1px solid rgba(31, 41, 55, 0.08);
-  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.14);
-  margin-top: 4px;
-  overflow: hidden;
+/* ==========================================================================
+   Dropdown Tile-Wave Motion (Desktop: builds from tiles in a wave, then breaks apart)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .ce-navbar .dropdown {
+    perspective: 1100px;
+  }
+
+  /* Keep panel mounted so close ("break apart") transition plays out smoothly */
+  .ce-navbar .dropdown > .dropdown-menu {
+    display: block !important;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 1050 !important;
+    min-width: 240px;
+    max-width: calc(100vw - 32px);
+    margin-top: 6px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 10px !important;
+    overflow: visible !important;
+    perspective: 950px;
+    transform-style: preserve-3d;
+    animation: none !important;
+    /* Delay visibility hide until break-apart wave finishes */
+    transition: visibility 0s linear 0.44s;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu {
+    visibility: visible;
+    pointer-events: auto;
+    transition: visibility 0s linear 0s;
+  }
+
+  /* Unified ambient shadow plate: locks in after tiles assemble, drops immediately on break-apart */
+  .ce-navbar .dropdown > .dropdown-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    box-shadow: 0 14px 32px rgba(17, 24, 39, 0.16), 0 2px 6px rgba(17, 24, 39, 0.08);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.1s ease 0s;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu::before {
+    opacity: 1;
+    transition: opacity 0.24s ease 0.16s;
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Standard Single-Column Dropdown Tiles
+     ------------------------------------------------------------------------ */
+  .ce-navbar .dropdown > .dropdown-menu:not(.ce-mega-menu) > li {
+    position: relative;
+    z-index: 1;
+    background: #FFFFFF;
+    border-left: 1px solid rgba(31, 41, 55, 0.09);
+    border-right: 1px solid rgba(31, 41, 55, 0.09);
+    border-top: 1px solid rgba(31, 41, 55, 0.045);
+    opacity: 0;
+    border-radius: 7px;
+    box-shadow: 0 8px 18px rgba(17, 24, 39, 0.15);
+    transform-origin: center center;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+    animation: none !important;
+    /* Close / Break-apart timing: accelerating scatter */
+    transition:
+      transform 0.28s cubic-bezier(0.55, 0.06, 0.68, 0.19),
+      opacity 0.22s ease,
+      border-radius 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  /* Alternating 3D scatter vectors for detached tiles */
+  .ce-navbar .dropdown > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(odd) {
+    transform: translate3d(-18px, 12px, -38px) rotateX(-26deg) rotateY(10deg) rotateZ(-2.2deg) scale(0.86);
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(even) {
+    transform: translate3d(18px, 16px, -38px) rotateX(-26deg) rotateY(-10deg) rotateZ(2.2deg) scale(0.86);
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(3n) {
+    transform: translate3d(-12px, 20px, -44px) rotateX(-30deg) rotateY(7deg) rotateZ(-1.6deg) scale(0.84);
+  }
+
+  /* Subtle warm amber edge flash on tiles as they detach/assemble */
+  .ce-navbar .dropdown > .dropdown-menu:not(.ce-mega-menu) > li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #FFB562;
+    opacity: 0.7;
+    pointer-events: none;
+    transition: opacity 0.28s ease 0.12s;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li::after {
+    opacity: 0;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu:not(.ce-mega-menu) > li.divider {
+    height: 1px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #E5E7EB !important;
+    border-top: none;
+    box-shadow: none;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu:not(.ce-mega-menu) > li.divider::after {
+    display: none;
+  }
+
+  /* Assembled Panel State (Open) */
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li {
+    opacity: 1;
+    border-radius: 0;
+    box-shadow: none;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+    /* Open / Build-wave timing: crisp spring-like snap */
+    transition:
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease,
+      border-radius 0.26s ease,
+      box-shadow 0.26s ease;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:first-child {
+    border-top: 1px solid rgba(31, 41, 55, 0.09);
+    border-radius: 10px 10px 0 0;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:last-child {
+    border-bottom: 1px solid rgba(31, 41, 55, 0.09);
+    border-radius: 0 0 10px 10px;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:first-child:last-child {
+    border-radius: 10px;
+  }
+
+  /* Open Wave Delays (top -> bottom cascade) */
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(1) { transition-delay: 0ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(2) { transition-delay: 34ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(3) { transition-delay: 68ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(4) { transition-delay: 102ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(5) { transition-delay: 136ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(6) { transition-delay: 170ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(7) { transition-delay: 204ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(8) { transition-delay: 238ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu:not(.ce-mega-menu) > li:nth-child(9) { transition-delay: 272ms; }
+
+  /* Close Break-Apart Wave Delays (bottom -> top reverse wave) */
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu:not(.ce-mega-menu) > li:nth-last-child(1) { transition-delay: 0ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu:not(.ce-mega-menu) > li:nth-last-child(2) { transition-delay: 26ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu:not(.ce-mega-menu) > li:nth-last-child(3) { transition-delay: 52ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu:not(.ce-mega-menu) > li:nth-last-child(4) { transition-delay: 78ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu:not(.ce-mega-menu) > li:nth-last-child(5) { transition-delay: 104ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu:not(.ce-mega-menu) > li:nth-last-child(6) { transition-delay: 130ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu:not(.ce-mega-menu) > li:nth-last-child(7) { transition-delay: 156ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu:not(.ce-mega-menu) > li:nth-last-child(8) { transition-delay: 182ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu:not(.ce-mega-menu) > li:nth-last-child(9) { transition-delay: 208ms; }
+
+  /* ------------------------------------------------------------------------
+     2. Two-Column Mega-Menu Tiles (ปริญญานิพนธ์ — 2D Diagonal Tile Wave)
+     ------------------------------------------------------------------------ */
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu {
+    width: 520px !important;
+    padding: 0 !important;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu > li {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    border-radius: 10px;
+    padding: 0;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .row {
+    display: flex;
+    flex-wrap: nowrap;
+    margin: 0 !important;
+    background: transparent;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .row > .col-md-6 {
+    width: 50%;
+    padding: 0 !important;
+    float: none;
+    animation: none !important;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .col-md-6 > ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Each cell in the 2-column matrix is an independent 3D tile */
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .col-md-6 > ul > li,
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .ce-mega-footer {
+    position: relative;
+    background: #FFFFFF;
+    border-top: 1px solid rgba(31, 41, 55, 0.05);
+    padding: 4px 12px;
+    opacity: 0;
+    border-radius: 7px;
+    box-shadow: 0 8px 18px rgba(17, 24, 39, 0.14);
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+    animation: none !important;
+    transition:
+      transform 0.28s cubic-bezier(0.55, 0.06, 0.68, 0.19),
+      opacity 0.22s ease,
+      border-radius 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  /* Left column tiles peel left & outward */
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li {
+    border-left: 1px solid rgba(31, 41, 55, 0.09);
+    border-right: 1px solid rgba(31, 41, 55, 0.06);
+    transform: translate3d(-22px, 14px, -40px) rotateX(-24deg) rotateY(12deg) rotateZ(-2deg) scale(0.86);
+  }
+
+  /* Right column tiles peel right & outward */
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li {
+    border-right: 1px solid rgba(31, 41, 55, 0.09);
+    transform: translate3d(22px, 14px, -40px) rotateX(-24deg) rotateY(-12deg) rotateZ(2deg) scale(0.86);
+  }
+
+  /* Footer tile peels downward */
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .ce-mega-footer {
+    margin-top: 0 !important;
+    padding: 10px 14px !important;
+    border-left: 1px solid rgba(31, 41, 55, 0.09);
+    border-right: 1px solid rgba(31, 41, 55, 0.09);
+    border-bottom: 1px solid rgba(31, 41, 55, 0.09);
+    border-top: 1px solid #E5E7EB !important;
+    background: #FFFBF5;
+    transform: translate3d(0, 22px, -42px) rotateX(-28deg) scale(0.88);
+  }
+
+  /* Column heading tiles */
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .col-md-6 > ul > li:first-child {
+    padding: 12px 14px 8px !important;
+    margin-bottom: 0 !important;
+    border-top: 1px solid rgba(31, 41, 55, 0.09);
+    background: #FFF8EE;
+  }
+
+  /* Fill space cleanly on shorter right column */
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .col-md-6:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:last-child {
+    flex: 1;
+  }
+
+  /* Assembled 2-Column Panel State (Open) */
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6 > ul > li,
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .ce-mega-footer {
+    opacity: 1;
+    border-radius: 0;
+    box-shadow: none;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+    transition:
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease,
+      border-radius 0.26s ease,
+      box-shadow 0.26s ease;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:first-child {
+    border-radius: 10px 0 0 0;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:first-child {
+    border-radius: 0 10px 0 0;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .ce-mega-footer {
+    border-radius: 0 0 10px 10px;
+  }
+
+  /* Diagonal Build Wave (Open: top-left -> bottom-right) */
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-child(1) { transition-delay: 0ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-child(2) { transition-delay: 28ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-child(3) { transition-delay: 56ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-child(4) { transition-delay: 84ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-child(5) { transition-delay: 112ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-child(6) { transition-delay: 140ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-child(7) { transition-delay: 168ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-child(8) { transition-delay: 196ms; }
+
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-child(1) { transition-delay: 32ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-child(2) { transition-delay: 60ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-child(3) { transition-delay: 88ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-child(4) { transition-delay: 116ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-child(5) { transition-delay: 144ms; }
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-child(6) { transition-delay: 172ms; }
+
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .ce-mega-footer { transition-delay: 215ms; }
+
+  /* Diagonal Break-Apart Wave (Close: footer & bottom-right -> top-left) */
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .ce-mega-footer { transition-delay: 0ms; }
+
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-last-child(1) { transition-delay: 18ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-last-child(2) { transition-delay: 42ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-last-child(3) { transition-delay: 66ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-last-child(4) { transition-delay: 90ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-last-child(5) { transition-delay: 114ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:last-child > ul > li:nth-last-child(6) { transition-delay: 138ms; }
+
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(1) { transition-delay: 30ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(2) { transition-delay: 54ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(3) { transition-delay: 78ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(4) { transition-delay: 102ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(5) { transition-delay: 126ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(6) { transition-delay: 150ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(7) { transition-delay: 174ms; }
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(8) { transition-delay: 198ms; }
 }
 
+/* ==========================================================================
+   Mobile Dropdown Fallback (Clean collapsible tile wave, zero empty gaps)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu {
+    width: auto !important;
+    padding: 8px 10px !important;
+  }
+
+  .ce-navbar .dropdown.open > .dropdown-menu > li,
+  .ce-navbar .dropdown.open > .dropdown-menu.ce-mega-menu .col-md-6 > ul > li {
+    animation: ceTileMobileIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* ==========================================================================
+   Dropdown Link Hover & Focus Micro-Interactions
+   ========================================================================== */
 .ce-navbar .dropdown-menu a {
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease;
   border-radius: 6px;
 }
 
-.ce-navbar .dropdown-menu > li > a {
-  padding: 8px 18px;
+.ce-navbar .dropdown-menu:not(.ce-mega-menu) > li > a {
+  padding: 9px 18px;
 }
 
-.ce-navbar .dropdown-menu a:hover {
+.ce-navbar .dropdown-menu a:hover,
+.ce-navbar .dropdown-menu a:focus {
   transform: translateX(6px) !important;
   color: #B91C1C !important;
   background-color: #FFF4E6 !important;
   text-decoration: none;
+  outline: none;
 }
 
+.ce-navbar .dropdown-menu a:focus-visible {
+  box-shadow: inset 0 0 0 2px #B91C1C;
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .ce-navbar,
+  .ce-navbar .dropdown > .dropdown-menu,
   .ce-navbar .dropdown.open > .dropdown-menu,
   .ce-navbar * {
     animation: none !important;
     transition: none !important;
+    transform: none !important;
+  }
+
+  .ce-navbar .dropdown:not(.open) > .dropdown-menu {
+    visibility: hidden !important;
+    opacity: 0 !important;
   }
 }
