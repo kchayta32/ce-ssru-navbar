@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/* CE SSRU Navbar UI Motion & Theme Stylesheet (v1.2.1)
+/* CE SSRU Navbar UI Motion & Theme Stylesheet (v1.2.2)
  * Dropdown Motion: "The panel builds from tiles in a wave, then breaks apart."
  * Pure CSS (Froala CMS safe, no <script> required), Bootstrap 3 compatible.
  */
@@ -96,8 +96,14 @@
    ========================================================================== */
 
 @media (min-width: 768px) {
-  .ce-navbar .dropdown {
-    perspective: 1100px;
+  /* Keep nav items from trapping open dropdowns behind sibling rows */
+  .ce-navbar .navbar-nav > li {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ce-navbar .navbar-nav > li.dropdown.open {
+    z-index: 1060 !important;
   }
 
   /* Keep panel mounted so close ("break apart") transition plays out smoothly */
@@ -433,6 +439,63 @@
   .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(6) { transition-delay: 150ms; }
   .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(7) { transition-delay: 174ms; }
   .ce-navbar .dropdown:not(.open) > .dropdown-menu.ce-mega-menu .col-md-6:first-child > ul > li:nth-last-child(8) { transition-delay: 198ms; }
+}
+
+/* ==========================================================================
+   Medium / Tablet Desktop Breakpoints (prevent navbar 2-row wrap & overflow)
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .ce-navbar .navbar-nav {
+    font-size: 16.5px !important;
+  }
+
+  .ce-navbar .navbar-nav > li > a {
+    padding: 15px 8px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .ce-navbar .container-fluid {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .ce-navbar .navbar-brand {
+    padding: 8px 4px !important;
+  }
+
+  .ce-navbar .navbar-brand img {
+    width: 34px !important;
+  }
+
+  .ce-navbar .navbar-collapse {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+
+  .ce-navbar .navbar-right {
+    margin-right: 0 !important;
+  }
+
+  .ce-navbar .navbar-nav {
+    font-size: 13.5px !important;
+  }
+
+  .ce-navbar .navbar-nav > li > a {
+    padding: 14px 4px !important;
+  }
+
+  .ce-navbar .navbar-nav > li > a i {
+    font-size: 12px;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu {
+    width: 480px !important;
+  }
+
+  .ce-navbar .dropdown > .dropdown-menu.ce-mega-menu .col-md-6 > ul > li:first-child {
+    font-size: 17px !important;
+  }
 }
 
 /* ==========================================================================

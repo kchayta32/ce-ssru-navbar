@@ -7,7 +7,7 @@ Stylesheets สำหรับเพิ่ม UI Motion และ Animation ใ�
 ### 1. Navbar (`ce-navbar.css`)
 Dropdown UI Motion แบบ **Tile-Wave Build & Break Apart** (แผงเมนูประกอบร่างจากแผ่นไทล์ 3 มิติเป็นระลอกคลื่นตอนเปิด ทั้งเมนูคอลัมน์เดียวและเมกะเมนู 2 คอลัมน์แบบคลื่นทแยงมุม แล้วแตกกระจายออกเป็นระลอกย้อนกลับตอนปิด) ด้วย Pure CSS ปลอดภัยต่อ Froala CMS และรองรับ `prefers-reduced-motion`
 ```html
-<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.1/ce-navbar.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.2/ce-navbar.css" rel="stylesheet">
 ```
 
 ### 2. หน้างานประชุมวิชาการระดับชาติ (`page/ce-conf-national.css`)

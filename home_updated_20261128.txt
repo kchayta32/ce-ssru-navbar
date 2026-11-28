@@ -21,7 +21,7 @@
 </p>
 
 <p>
-	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.1/ce-navbar.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.2/ce-navbar.css" rel="stylesheet">
 </p>
 <div class="container">
 
