@@ -3,7 +3,7 @@
 </p>
 
 <p>
-	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/ce-news.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.5/news/ce-news.css" rel="stylesheet">
 </p>
 <div class="ce-news-wrap">
 	<header class="ce-news-header">
@@ -30,7 +30,7 @@
 
 		<p>จุดเด่นของระบบคือการนำเทคโนโลยี <strong>WebGPU</strong> มาประมวลผลบนเบราว์เซอร์แบบ Real-Time เพื่อช่วยตรวจสอบการสวมใส่อุปกรณ์ป้องกันภัยส่วนบุคคล (PPE) และตรวจจับความเอียงของโครงสร้างในพื้นที่ก่อสร้าง ช่วยลดต้นทุนด้านเซิร์ฟเวอร์และฮาร์ดแวร์เพิ่มเติม พร้อมร่วมแลกเปลี่ยนองค์ความรู้และสร้างแรงบันดาลใจด้านนวัตกรรมวิศวกรรมเพื่อความยั่งยืนต่อไป</p>
 
-		<p class="ce-news-tags">#EECON49 #EITSSRU #SSRU #CESSRU #สวนสุนันทา</p>
+		<p class="ce-news-tags"><a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-eecon49">#EECON49</a> <a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-eitssru">#EITSSRU</a> <a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-ssru">#SSRU</a> <a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-cessru">#CESSRU</a> <a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-suansunandha">#สวนสุนันทา</a></p>
 	</div>
 	<section class="ce-news-gallery">
 		<div class="ce-news-gallery-head">

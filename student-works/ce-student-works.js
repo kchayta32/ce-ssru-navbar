@@ -825,6 +825,17 @@
   }
 
   /* ===== Modal Detail Viewer ===== */
+  function linkifyHashtags(str) {
+    var escaped = escapeHtml(str);
+    return escaped.replace(/(^|[\s(])(#[A-Za-z0-9_\u0E00-\u0E7F]+(?:&#39;[A-Za-z0-9]+)?)/g, function (_m, lead, rawTag) {
+      var decodedTag = rawTag.replace(/&#39;/g, "'").toLowerCase();
+      var slugMap = { "#ceminicon'1": "ceminicon1" };
+      var slug = slugMap[decodedTag] || "all";
+      var href = "https://www.ce.fit.ssru.ac.th/page/hashtag#tag-" + slug;
+      return lead + '<a href="' + href + '" target="_blank" rel="noopener noreferrer" style="color:#f59e0b;font-weight:600;text-decoration:underline;">' + rawTag + '</a>';
+    });
+  }
+
   function openModal(item) {
     if (!item) return;
     pauseAutoplay();
@@ -832,8 +843,8 @@
     document.getElementById("ce-sw-modal-img").alt = item.title;
     document.getElementById("ce-sw-modal-year").textContent = item.yearLabel + " • " + item.categoryLabel;
     document.getElementById("ce-sw-modal-date").textContent = item.date;
-    document.getElementById("ce-sw-modal-title").textContent = item.title;
-    document.getElementById("ce-sw-modal-desc").textContent = item.fullDesc || item.summary;
+    document.getElementById("ce-sw-modal-title").innerHTML = linkifyHashtags(item.title);
+    document.getElementById("ce-sw-modal-desc").innerHTML = linkifyHashtags(item.fullDesc || item.summary);
     document.getElementById("ce-sw-modal-venue").textContent = item.venue || item.place;
 
     var stuList = document.getElementById("ce-sw-modal-students");

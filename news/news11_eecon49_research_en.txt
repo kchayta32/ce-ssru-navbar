@@ -3,7 +3,7 @@
 </p>
 
 <p>
-	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/ce-news.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.5/news/ce-news.css" rel="stylesheet">
 </p>
 <div class="ce-news-wrap" lang="en">
 	<header class="ce-news-header">
@@ -30,7 +30,7 @@
 
 		<p>The highlight of the proposed system is its use of <strong>WebGPU</strong> technology for real-time in-browser processing to monitor Personal Protective Equipment (PPE) compliance and detect structural tilt on construction sites, eliminating the need for dedicated servers and additional hardware costs. The presentation also served as a valuable platform to exchange knowledge and inspire sustainable engineering innovation.</p>
 
-		<p class="ce-news-tags">#EECON49 #EITSSRU #SSRU #CESSRU #SuanSunandhaRajabhatUniversity</p>
+		<p class="ce-news-tags"><a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-eecon49">#EECON49</a> <a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-eitssru">#EITSSRU</a> <a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-ssru">#SSRU</a> <a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-cessru">#CESSRU</a> <a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-ssru-en">#SuanSunandhaRajabhatUniversity</a></p>
 	</div>
 	<section class="ce-news-gallery">
 		<div class="ce-news-gallery-head">

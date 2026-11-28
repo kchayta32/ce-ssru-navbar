@@ -3,7 +3,7 @@
 </p>
 
 <p>
-	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.0.6/news/ce-news.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.5/news/ce-news.css" rel="stylesheet">
 </p>
 <div class="ce-news-wrap" lang="en">
 	<header class="ce-news-header">
@@ -19,7 +19,7 @@
 
 		<p>Congratulations once again to all our graduates—<span class="ce-emo-after ce-emo-after-flex-party">you did an amazing job!</span> It was wonderful seeing everyone, and please stay in touch.</p>
 
-		<p class="ce-news-tags ce-emo-after ce-emo-after-grad">#ComputerEngineeringSSRU</p>
+		<p class="ce-news-tags ce-emo-after ce-emo-after-grad"><a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-ce-ssru-full">#ComputerEngineeringSSRU</a></p>
 	</div>
 	<section class="ce-news-gallery">
 		<div class="ce-news-gallery-head">

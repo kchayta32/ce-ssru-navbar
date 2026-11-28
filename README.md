@@ -97,3 +97,13 @@ Dropdown UI Motion แบบ **Tile-Wave Build & Break Apart** (แผงเม�
 <link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.0/student-works/ce-student-works.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.0/student-works/ce-student-works.js"></script>
 ```
+
+### 15. หน้าคลังแฮชแท็กและโพสต์ตามแฮชแท็ก (`page/ce-hashtag.css`, `page/hashtag_updated_20261128.txt`, `page/hashtag_en_updated_20261128.txt`)
+รองรับทั้งเวอร์ชันภาษาไทย (`.ce-ht-wrap`) และภาษาอังกฤษ (`.ce-ht-wrap.ce-ht-en`) สร้างด้วย **Pure CSS (`:has(#tag-...:target)` + `<details>`) โดยไม่ใช้ `<script>`** ปลอดภัยต่อ Froala CMS และ `<base href="...">` โหลด CSS/รูปภาพทั้งหมดจาก GitHub + jsDelivr ผ่าน `https://` เมื่อผู้ใช้คลิกแฮชแท็กจากหน้าข่าวสาร (`news/`) หรือผลงานนักศึกษา (`student-works/`) จะเข้าสู่ `/page/hashtag#tag-...` และกรองแสดงเฉพาะโพสต์ที่ติดแฮชแท็กนั้นทันที
+```html
+<!-- โหลด Stylesheet ผ่าน jsDelivr (https://) -->
+<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.5/page/ce-hashtag.css" rel="stylesheet">
+
+<!-- ตัวอย่างลิงก์แฮชแท็กจากหน้าข่าวสาร -->
+<a class="ce-tag-link" href="https://www.ce.fit.ssru.ac.th/page/hashtag#tag-ssru">#SSRU</a>
+```
