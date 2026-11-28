@@ -3,7 +3,7 @@
 </p>
 
 <p>
-	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/ce-news.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/ce-news.css" rel="stylesheet">
 </p>
 <div class="ce-news-wrap">
 	<header class="ce-news-header">
@@ -35,50 +35,115 @@
 	<section class="ce-news-gallery">
 		<div class="ce-news-gallery-head">
 			<h2 class="ce-news-gallery-title ce-emo-before ce-emo-photo">ภาพบรรยากาศการนำเสนอผลงาน</h2>
-			<span class="ce-news-gallery-hint">คลิกที่ภาพเพื่อขยายดูขนาดเต็ม</span></div>
+			<span class="ce-news-gallery-hint">คลิกที่ภาพเพื่อขยายดูขนาดเต็มแบบการ์ดซ้อน</span></div>
 		<div class="ce-photo-grid">
 			<details class="ce-lb-item ce-lb-item--hero">
-				<summary class="ce-photo-tile ce-photo-tile--hero"><span class="ce-photo-frame"><img alt="คณาจารย์และนักศึกษา CE SSRU นำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 1" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo1.jpg"></span><span class="ce-photo-zoom-badge">ขยายภาพ 1/5</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
+				<summary class="ce-photo-tile ce-photo-tile--hero"><span class="ce-photo-frame"><img alt="คณาจารย์และนักศึกษา CE SSRU นำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 1" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo1.jpg"></span><span class="ce-photo-zoom-badge">ขยายภาพ 1/5</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
 				<div class="ce-lb-modal">
 					<div class="ce-lb-dialog">
-						<figure class="ce-lb-figure"><img alt="คณาจารย์และนักศึกษา CE SSRU นำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 1" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo1.jpg"></figure>
-						<div class="ce-lb-toolbar"><span class="ce-lb-counter">ภาพที่ 1 / 5 — คลิกที่ใดก็ได้เพื่อปิดภาพ</span></div>
+						<div class="ce-deck-stage">
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="คณาจารย์และนักศึกษา CE SSRU นำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 1" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo1.jpg"><span class="ce-deck-caption"><span>ภาพที่ 1 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="ภาพหมู่คณาจารย์และนักศึกษาหน้าแบ็กดรอปงาน EECON-49 ภาพที่ 2" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo2.jpg"><span class="ce-deck-caption"><span>ภาพที่ 2 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="พิธีรับมอบเกียรติบัตรการนำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 3" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo3.jpg"><span class="ce-deck-caption"><span>ภาพที่ 3 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอระบบตรวจสอบความปลอดภัยบนเวที EECON-49 ภาพที่ 4" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo4.jpg"><span class="ce-deck-caption"><span>ภาพที่ 4 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<div class="ce-deck-card ce-deck-card--last"><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอผลการประมวลผลบนเบราว์เซอร์ด้วย WebGPU งาน EECON-49 ภาพที่ 5" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo5.jpg"><span class="ce-deck-caption"><span>ภาพที่ 5 / 5</span><span class="ce-deck-next-tag ce-deck-next-tag--end">ภาพสุดท้าย · คลิกพื้นหลังเพื่อปิด</span></span></span></div>
+						</div>
 					</div>
 				</div>
 			</details>
 			<details class="ce-lb-item">
-				<summary class="ce-photo-tile"><span class="ce-photo-frame"><img alt="ภาพหมู่คณาจารย์และนักศึกษาหน้าแบ็กดรอปงาน EECON-49 ภาพที่ 2" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo2.jpg"></span><span class="ce-photo-zoom-badge">2/5</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
+				<summary class="ce-photo-tile"><span class="ce-photo-frame"><img alt="ภาพหมู่คณาจารย์และนักศึกษาหน้าแบ็กดรอปงาน EECON-49 ภาพที่ 2" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo2.jpg"></span><span class="ce-photo-zoom-badge">2/5</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
 				<div class="ce-lb-modal">
 					<div class="ce-lb-dialog">
-						<figure class="ce-lb-figure"><img alt="ภาพหมู่คณาจารย์และนักศึกษาหน้าแบ็กดรอปงาน EECON-49 ภาพที่ 2" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo2.jpg"></figure>
-						<div class="ce-lb-toolbar"><span class="ce-lb-counter">ภาพที่ 2 / 5 — คลิกที่ใดก็ได้เพื่อปิดภาพ</span></div>
+						<div class="ce-deck-stage">
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="ภาพหมู่คณาจารย์และนักศึกษาหน้าแบ็กดรอปงาน EECON-49 ภาพที่ 2" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo2.jpg"><span class="ce-deck-caption"><span>ภาพที่ 2 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="พิธีรับมอบเกียรติบัตรการนำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 3" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo3.jpg"><span class="ce-deck-caption"><span>ภาพที่ 3 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอระบบตรวจสอบความปลอดภัยบนเวที EECON-49 ภาพที่ 4" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo4.jpg"><span class="ce-deck-caption"><span>ภาพที่ 4 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอผลการประมวลผลบนเบราว์เซอร์ด้วย WebGPU งาน EECON-49 ภาพที่ 5" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo5.jpg"><span class="ce-deck-caption"><span>ภาพที่ 5 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<div class="ce-deck-card ce-deck-card--last"><span class="ce-deck-face"><img alt="คณาจารย์และนักศึกษา CE SSRU นำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 1" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo1.jpg"><span class="ce-deck-caption"><span>ภาพที่ 1 / 5</span><span class="ce-deck-next-tag ce-deck-next-tag--end">ภาพสุดท้าย · คลิกพื้นหลังเพื่อปิด</span></span></span></div>
+						</div>
 					</div>
 				</div>
 			</details>
 			<details class="ce-lb-item">
-				<summary class="ce-photo-tile"><span class="ce-photo-frame"><img alt="พิธีรับมอบเกียรติบัตรการนำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 3" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo3.jpg"></span><span class="ce-photo-zoom-badge">3/5</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
+				<summary class="ce-photo-tile"><span class="ce-photo-frame"><img alt="พิธีรับมอบเกียรติบัตรการนำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 3" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo3.jpg"></span><span class="ce-photo-zoom-badge">3/5</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
 				<div class="ce-lb-modal">
 					<div class="ce-lb-dialog">
-						<figure class="ce-lb-figure"><img alt="พิธีรับมอบเกียรติบัตรการนำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 3" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo3.jpg"></figure>
-						<div class="ce-lb-toolbar"><span class="ce-lb-counter">ภาพที่ 3 / 5 — คลิกที่ใดก็ได้เพื่อปิดภาพ</span></div>
+						<div class="ce-deck-stage">
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="พิธีรับมอบเกียรติบัตรการนำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 3" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo3.jpg"><span class="ce-deck-caption"><span>ภาพที่ 3 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอระบบตรวจสอบความปลอดภัยบนเวที EECON-49 ภาพที่ 4" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo4.jpg"><span class="ce-deck-caption"><span>ภาพที่ 4 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอผลการประมวลผลบนเบราว์เซอร์ด้วย WebGPU งาน EECON-49 ภาพที่ 5" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo5.jpg"><span class="ce-deck-caption"><span>ภาพที่ 5 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="คณาจารย์และนักศึกษา CE SSRU นำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 1" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo1.jpg"><span class="ce-deck-caption"><span>ภาพที่ 1 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<div class="ce-deck-card ce-deck-card--last"><span class="ce-deck-face"><img alt="ภาพหมู่คณาจารย์และนักศึกษาหน้าแบ็กดรอปงาน EECON-49 ภาพที่ 2" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo2.jpg"><span class="ce-deck-caption"><span>ภาพที่ 2 / 5</span><span class="ce-deck-next-tag ce-deck-next-tag--end">ภาพสุดท้าย · คลิกพื้นหลังเพื่อปิด</span></span></span></div>
+						</div>
 					</div>
 				</div>
 			</details>
 			<details class="ce-lb-item">
-				<summary class="ce-photo-tile"><span class="ce-photo-frame"><img alt="บรรยากาศการนำเสนอระบบตรวจสอบความปลอดภัยบนเวที EECON-49 ภาพที่ 4" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo4.jpg"></span><span class="ce-photo-zoom-badge">4/5</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
+				<summary class="ce-photo-tile"><span class="ce-photo-frame"><img alt="บรรยากาศการนำเสนอระบบตรวจสอบความปลอดภัยบนเวที EECON-49 ภาพที่ 4" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo4.jpg"></span><span class="ce-photo-zoom-badge">4/5</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
 				<div class="ce-lb-modal">
 					<div class="ce-lb-dialog">
-						<figure class="ce-lb-figure"><img alt="บรรยากาศการนำเสนอระบบตรวจสอบความปลอดภัยบนเวที EECON-49 ภาพที่ 4" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo4.jpg"></figure>
-						<div class="ce-lb-toolbar"><span class="ce-lb-counter">ภาพที่ 4 / 5 — คลิกที่ใดก็ได้เพื่อปิดภาพ</span></div>
+						<div class="ce-deck-stage">
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอระบบตรวจสอบความปลอดภัยบนเวที EECON-49 ภาพที่ 4" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo4.jpg"><span class="ce-deck-caption"><span>ภาพที่ 4 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอผลการประมวลผลบนเบราว์เซอร์ด้วย WebGPU งาน EECON-49 ภาพที่ 5" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo5.jpg"><span class="ce-deck-caption"><span>ภาพที่ 5 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="คณาจารย์และนักศึกษา CE SSRU นำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 1" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo1.jpg"><span class="ce-deck-caption"><span>ภาพที่ 1 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="ภาพหมู่คณาจารย์และนักศึกษาหน้าแบ็กดรอปงาน EECON-49 ภาพที่ 2" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo2.jpg"><span class="ce-deck-caption"><span>ภาพที่ 2 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<div class="ce-deck-card ce-deck-card--last"><span class="ce-deck-face"><img alt="พิธีรับมอบเกียรติบัตรการนำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 3" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo3.jpg"><span class="ce-deck-caption"><span>ภาพที่ 3 / 5</span><span class="ce-deck-next-tag ce-deck-next-tag--end">ภาพสุดท้าย · คลิกพื้นหลังเพื่อปิด</span></span></span></div>
+						</div>
 					</div>
 				</div>
 			</details>
 			<details class="ce-lb-item">
-				<summary class="ce-photo-tile"><span class="ce-photo-frame"><img alt="บรรยากาศการนำเสนอผลการประมวลผลบนเบราว์เซอร์ด้วย WebGPU งาน EECON-49 ภาพที่ 5" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo5.jpg"></span><span class="ce-photo-zoom-badge">5/5 (+1)</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
+				<summary class="ce-photo-tile"><span class="ce-photo-frame"><img alt="บรรยากาศการนำเสนอผลการประมวลผลบนเบราว์เซอร์ด้วย WebGPU งาน EECON-49 ภาพที่ 5" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo5.jpg"></span><span class="ce-photo-zoom-badge">5/5 (+1)</span><span class="ce-lb-close-fab">ปิดภาพ ×</span></summary>
 				<div class="ce-lb-modal">
 					<div class="ce-lb-dialog">
-						<figure class="ce-lb-figure"><img alt="บรรยากาศการนำเสนอผลการประมวลผลบนเบราว์เซอร์ด้วย WebGPU งาน EECON-49 ภาพที่ 5" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.3/news/images/post11/photo5.jpg"></figure>
-						<div class="ce-lb-toolbar"><span class="ce-lb-counter">ภาพที่ 5 / 5 — คลิกที่ใดก็ได้เพื่อปิดภาพ</span></div>
+						<div class="ce-deck-stage">
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอผลการประมวลผลบนเบราว์เซอร์ด้วย WebGPU งาน EECON-49 ภาพที่ 5" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo5.jpg"><span class="ce-deck-caption"><span>ภาพที่ 5 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="คณาจารย์และนักศึกษา CE SSRU นำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 1" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo1.jpg"><span class="ce-deck-caption"><span>ภาพที่ 1 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="ภาพหมู่คณาจารย์และนักศึกษาหน้าแบ็กดรอปงาน EECON-49 ภาพที่ 2" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo2.jpg"><span class="ce-deck-caption"><span>ภาพที่ 2 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<details class="ce-deck-card">
+								<summary><span class="ce-deck-face"><img alt="พิธีรับมอบเกียรติบัตรการนำเสนอบทความวิชาการงาน EECON-49 ภาพที่ 3" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo3.jpg"><span class="ce-deck-caption"><span>ภาพที่ 3 / 5</span><span class="ce-deck-next-tag">คลิกเพื่อดูภาพถัดไป →</span></span></span><span class="ce-deck-prev-pill">← ย้อนกลับภาพก่อนหน้า</span></summary>
+							</details>
+							<div class="ce-deck-card ce-deck-card--last"><span class="ce-deck-face"><img alt="บรรยากาศการนำเสนอระบบตรวจสอบความปลอดภัยบนเวที EECON-49 ภาพที่ 4" src="https://cdn.jsdelivr.net/gh/kchayta32/ce-ssru-navbar@v1.2.4/news/images/post11/photo4.jpg"><span class="ce-deck-caption"><span>ภาพที่ 4 / 5</span><span class="ce-deck-next-tag ce-deck-next-tag--end">ภาพสุดท้าย · คลิกพื้นหลังเพื่อปิด</span></span></span></div>
+						</div>
 					</div>
 				</div>
 			</details>

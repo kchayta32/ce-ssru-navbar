@@ -480,6 +480,226 @@
   font-weight: 500;
 }
 
+/* ===== Stacked-Deck Lightbox (Pure CSS, Froala & <base>-Safe) ===== */
+.ce-news-wrap .ce-deck-stage {
+  position: relative;
+  width: min(88vw, 660px);
+  height: min(68vh, 540px);
+  margin: 0 auto 74px;
+  pointer-events: none;
+}
+
+.ce-news-wrap .ce-deck-card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.ce-news-wrap .ce-deck-card:nth-child(1) { z-index: 5; }
+.ce-news-wrap .ce-deck-card:nth-child(2) { z-index: 4; }
+.ce-news-wrap .ce-deck-card:nth-child(3) { z-index: 3; }
+.ce-news-wrap .ce-deck-card:nth-child(4) { z-index: 2; }
+.ce-news-wrap .ce-deck-card:nth-child(5) { z-index: 1; }
+
+.ce-news-wrap .ce-deck-card[open]:nth-child(1) { z-index: 11; }
+.ce-news-wrap .ce-deck-card[open]:nth-child(2) { z-index: 12; }
+.ce-news-wrap .ce-deck-card[open]:nth-child(3) { z-index: 13; }
+.ce-news-wrap .ce-deck-card[open]:nth-child(4) { z-index: 14; }
+
+.ce-news-wrap .ce-deck-card > summary {
+  list-style: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  pointer-events: none;
+}
+
+.ce-news-wrap .ce-deck-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ce-news-wrap .ce-deck-card > summary::marker {
+  content: "";
+  display: none;
+}
+
+.ce-news-wrap .ce-deck-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 12px 12px 48px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    filter 0.42s ease,
+    box-shadow 0.42s ease;
+}
+
+.ce-news-wrap .ce-deck-face img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  background-color: #f3f4f6;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ce-news-wrap .ce-deck-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #374151;
+  transition: opacity 0.25s ease;
+}
+
+.ce-news-wrap .ce-deck-next-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--ce-crimson);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ce-news-wrap .ce-deck-next-tag--end {
+  background-color: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #4b5563;
+}
+
+/* Depth 0 (Front Active Card) */
+.ce-news-wrap .ce-deck-card:not([open]) .ce-deck-face {
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  opacity: 1;
+  filter: brightness(1);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ce-news-wrap .ce-deck-card--last .ce-deck-face {
+  cursor: default;
+}
+
+.ce-news-wrap details.ce-deck-card:not([open]):hover .ce-deck-face {
+  transform: translate3d(6px, -4px, 0) scale(1.008) rotate(0.6deg);
+  box-shadow: 0 30px 68px rgba(0, 0, 0, 0.58);
+}
+
+.ce-news-wrap details.ce-deck-card:not([open]):hover .ce-deck-next-tag {
+  background-color: var(--ce-crimson);
+  border-color: var(--ce-crimson);
+  color: #ffffff;
+}
+
+/* Depth 1 (Next card ready to step up) */
+.ce-news-wrap .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) .ce-deck-face {
+  transform: translate3d(0, 16px, 0) scale(0.95) rotate(-1.6deg);
+  filter: brightness(0.92);
+  opacity: 0.98;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+}
+
+.ce-news-wrap .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) .ce-deck-caption {
+  opacity: 0;
+}
+
+/* Depth 2 */
+.ce-news-wrap .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) .ce-deck-face {
+  transform: translate3d(0, 30px, 0) scale(0.90) rotate(1.8deg);
+  filter: brightness(0.84);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Depth 3 */
+.ce-news-wrap .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) .ce-deck-face {
+  transform: translate3d(0, 42px, 0) scale(0.85) rotate(-1.2deg);
+  filter: brightness(0.76);
+  opacity: 0.80;
+  pointer-events: none;
+}
+
+/* Depth 4 */
+.ce-news-wrap .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) ~ .ce-deck-card:not([open]) .ce-deck-face {
+  transform: translate3d(0, 52px, 0) scale(0.80) rotate(0.8deg);
+  filter: brightness(0.68);
+  opacity: 0.60;
+  pointer-events: none;
+}
+
+/* Dismissed Card ([open]): Top card slides away */
+.ce-news-wrap .ce-deck-card[open] .ce-deck-face {
+  transform: translate3d(122%, -26px, 0) rotate(11deg) scale(0.94);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Previous Card Pill (Restores the most recently slid card in LIFO order) */
+.ce-news-wrap .ce-deck-prev-pill {
+  position: absolute;
+  left: 50%;
+  bottom: -74px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background-color: rgba(17, 24, 39, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-50%, 6px, 0);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.ce-news-wrap .ce-deck-card[open] .ce-deck-prev-pill {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.ce-news-wrap .ce-deck-card[open] .ce-deck-prev-pill:hover {
+  background-color: var(--ce-crimson);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
 .ce-news-wrap .ce-photo-more-bar {
   margin-top: 12px;
   display: flex;
@@ -575,6 +795,24 @@
     opacity: 1;
     transform: none;
   }
+
+  .ce-news-wrap .ce-deck-stage {
+    width: min(92vw, 440px);
+    height: min(62vh, 440px);
+    margin-bottom: 52px;
+  }
+
+  .ce-news-wrap .ce-deck-face {
+    padding: 8px 8px 42px;
+    border-radius: 12px;
+  }
+
+  .ce-news-wrap .ce-deck-caption {
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    font-size: 12.5px;
+  }
 }
 
 /* ===== Reduced Motion ===== */
@@ -587,7 +825,9 @@
 
   .ce-news-wrap .ce-photo-frame img,
   .ce-news-wrap .ce-photo-zoom-badge,
-  .ce-news-wrap .ce-photo-more-btn {
+  .ce-news-wrap .ce-photo-more-btn,
+  .ce-news-wrap .ce-deck-face,
+  .ce-news-wrap .ce-deck-prev-pill {
     transition: none;
   }
 }
